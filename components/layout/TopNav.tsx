@@ -16,7 +16,8 @@ const SITE = "https://www.bigbrosai.com";
 const DASHBOARD = "https://dashboard.bigbrosai.com";
 
 export const HEADER_LINKS = [
-  { label: "Guides", href: "/docs/getting-started", match: ["/docs/getting-started", "/docs/authentication", "/docs/rate-limits", "/docs/errors"] },
+  { label: "Platform guides", href: "/docs/guides", match: ["/docs/guides"] },
+  { label: "API guides", href: "/docs/getting-started", match: ["/docs/getting-started", "/docs/authentication", "/docs/rate-limits", "/docs/errors"] },
   { label: "WhatsApp API", href: "/docs/whatsapp/api-campaign", match: ["/docs/whatsapp"] },
   { label: "Email API", href: "/docs/email/send", match: ["/docs/email"] },
   { label: "Changelog", href: "/docs/changelog", match: ["/docs/changelog"] },

@@ -12,6 +12,18 @@ export const NAV_STRUCTURE: NavSection[] = [
     ],
   },
   {
+    section: "Platform guides",
+    items: [
+      { id: "guides",                  label: "All guides",               href: "/docs/guides",                  icon: "Compass"        },
+      { id: "guide-onboarding",        label: "Set up your account",      href: "/docs/guides/onboarding",       icon: "Rocket"         },
+      { id: "guide-templates",         label: "Create a template",        href: "/docs/guides/templates",        icon: "LayoutTemplate" },
+      { id: "guide-contacts",          label: "Import contacts",          href: "/docs/guides/contacts",         icon: "Users"          },
+      { id: "guide-first-campaign",    label: "Send your first campaign", href: "/docs/guides/first-campaign",   icon: "Megaphone"      },
+      { id: "guide-delivery-reports",  label: "Delivery reports",         href: "/docs/guides/delivery-reports", icon: "BarChart2"      },
+      { id: "guide-team",              label: "Team & roles",             href: "/docs/guides/team",             icon: "UserCog"        },
+    ],
+  },
+  {
     section: "WhatsApp API",
     items: [
       { id: "wa-api-campaign", label: "API Campaign", href: "/docs/whatsapp/api-campaign", method: "POST", icon: "Megaphone" },

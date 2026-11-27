@@ -12,7 +12,7 @@ import {
   Mail, MailOpen, MessageCircle, MessagesSquare,
   Smartphone, Instagram, Shield, ShieldCheck, Globe, Webhook,
   List, Inbox, FileText, Settings,
-  FilePlus, Pencil, Clock, BadgeCheck, ArrowUpRight, LifeBuoy,
+  FilePlus, Pencil, Clock, BadgeCheck, ArrowUpRight, LifeBuoy, Compass,
   type LucideProps,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -31,7 +31,7 @@ const ICON_MAP: Record<string, React.FC<LucideProps>> = {
   Mail, MailOpen, MessageCircle, MessagesSquare,
   Smartphone, Instagram, Shield, ShieldCheck, Globe, Webhook,
   List, Inbox, FileText, Settings,
-  FilePlus, Pencil, Clock, BadgeCheck,
+  FilePlus, Pencil, Clock, BadgeCheck, Compass,
 };
 
 /** Section heading icon: WhatsApp sections get the WhatsApp logo, Email sections a mail icon. */
@@ -39,6 +39,7 @@ function SectionIcon({ section }: { section: string }) {
   const s = section.toLowerCase();
   if (s.includes("whatsapp")) return <WhatsAppIcon className="h-3.5 w-3.5" />;
   if (s.includes("email")) return <Mail size={13} className="text-sky-600 dark:text-sky-400" />;
+  if (s.includes("guide")) return <Compass size={13} className="text-brand-600 dark:text-brand-400" />;
   if (s.includes("overview")) return <BookOpen size={13} className="text-brand-600 dark:text-brand-400" />;
   return <History size={13} className="text-ink-500 dark:text-[var(--c-faint)]" />;
 }
@@ -87,6 +88,10 @@ function SidebarItem({ item, isActive, onNavigate }: { item: NavItem; isActive: 
 /** The navigation list itself; used in the desktop sidebar and the mobile drawer. */
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  // Highlight only the most specific item whose href matches the current path.
+  const activeHref = NAV_STRUCTURE.flatMap((sec) => sec.items.map((i) => i.href))
+    .filter((h) => pathname === h || (h !== "/docs" && pathname.startsWith(`${h}/`)))
+    .sort((x, y) => y.length - x.length)[0];
   return (
     <nav aria-label="Documentation">
       {NAV_STRUCTURE.map((section) => (
@@ -97,7 +102,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           </p>
           <div className="space-y-0.5">
             {section.items.map((item) => {
-              const isActive = pathname === item.href || (item.href !== "/docs" && pathname.startsWith(item.href));
+              const isActive = item.href === activeHref;
               return <SidebarItem key={item.id} item={item} isActive={isActive} onNavigate={onNavigate} />;
             })}
           </div>
