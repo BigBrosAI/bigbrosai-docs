@@ -106,20 +106,20 @@ export default function EmailWebhooksPage() {
     <div>
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-3">
-          <div className="p-2 rounded-lg bg-[#1f6feb]/10"><Webhook size={20} className="text-[#58a6ff]" /></div>
-          <h1 className="text-2xl font-bold dark:text-[#e1e4e8] text-gray-800">Email Webhooks</h1>
+          <div className="p-2 rounded-lg bg-[color-mix(in_srgb,var(--c-accent)_10%,transparent)]"><Webhook size={20} className="text-[var(--c-code)]" /></div>
+          <h1 className="text-2xl font-bold dark:text-[var(--c-fg)] text-gray-800">Email Webhooks</h1>
         </div>
-        <p className="dark:text-[#6a737d] text-gray-500">Receive real-time delivery events for every email you send</p>
+        <p className="dark:text-[var(--c-faint)] text-gray-500">Receive real-time delivery events for every email you send</p>
       </div>
 
-      <p className="dark:text-[#8b949e] text-gray-600 leading-relaxed mb-6">
+      <p className="dark:text-[var(--c-muted)] text-gray-600 leading-relaxed mb-6">
         When you configure a webhook for your domain, BigBrosAI will POST a signed JSON payload to your
         callback URL every time a delivery event occurs. You verify the payload using HMAC-SHA256 with
         the secret returned at setup time.
       </p>
 
       <DocSection title="How It Works">
-        <ol className="space-y-3 text-sm dark:text-[#8b949e] text-gray-600">
+        <ol className="space-y-3 text-sm dark:text-[var(--c-muted)] text-gray-600">
           {[
             "Configure a webhook via the Webhook Config API — pass your domain and callback URL.",
             "Store the signing secret returned — it is shown only once.",
@@ -128,7 +128,7 @@ export default function EmailWebhooksPage() {
             "Your server verifies the X-Bigbrosai-Signature header and processes the event.",
           ].map((step, i) => (
             <li key={i} className="flex gap-3">
-              <span className="shrink-0 w-6 h-6 flex items-center justify-center rounded-full bg-[#1f6feb]/10 border border-[#1f6feb]/30 text-[#58a6ff] text-xs font-bold font-mono">{i + 1}</span>
+              <span className="shrink-0 w-6 h-6 flex items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--c-accent)_10%,transparent)] border border-[color-mix(in_srgb,var(--c-accent)_30%,transparent)] text-[var(--c-code)] text-xs font-bold font-mono">{i + 1}</span>
               <span>{step}</span>
             </li>
           ))}
@@ -136,20 +136,20 @@ export default function EmailWebhooksPage() {
       </DocSection>
 
       <DocSection title="Event Types">
-        <div className="overflow-x-auto border dark:border-[#21262d] border-gray-200 rounded-lg">
+        <div className="overflow-x-auto border dark:border-[var(--c-line)] border-gray-200 rounded-lg">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b dark:border-[#21262d] border-gray-200">
+              <tr className="border-b dark:border-[var(--c-line)] border-gray-200">
                 {["Event", "Description"].map(h => (
-                  <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold dark:text-[#8b949e] text-gray-500 uppercase tracking-wider">{h}</th>
+                  <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold dark:text-[var(--c-muted)] text-gray-500 uppercase tracking-wider">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {EVENTS.map(({ event, desc }) => (
-                <tr key={event} className="border-b dark:border-[#161b22] border-gray-100 last:border-0">
-                  <td className="px-4 py-2.5 font-mono text-[#58a6ff] text-xs whitespace-nowrap">{event}</td>
-                  <td className="px-4 py-2.5 dark:text-[#8b949e] text-gray-600 text-sm">{desc}</td>
+                <tr key={event} className="border-b dark:border-[var(--c-subtle)] border-gray-100 last:border-0">
+                  <td className="px-4 py-2.5 font-mono text-[var(--c-code)] text-xs whitespace-nowrap">{event}</td>
+                  <td className="px-4 py-2.5 dark:text-[var(--c-muted)] text-gray-600 text-sm">{desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -158,12 +158,12 @@ export default function EmailWebhooksPage() {
       </DocSection>
 
       <DocSection title="Webhook Request Headers">
-        <div className="overflow-x-auto border dark:border-[#21262d] border-gray-200 rounded-lg">
+        <div className="overflow-x-auto border dark:border-[var(--c-line)] border-gray-200 rounded-lg">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b dark:border-[#21262d] border-gray-200">
+              <tr className="border-b dark:border-[var(--c-line)] border-gray-200">
                 {["Header", "Value", "Description"].map(h => (
-                  <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold dark:text-[#8b949e] text-gray-500 uppercase tracking-wider">{h}</th>
+                  <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold dark:text-[var(--c-muted)] text-gray-500 uppercase tracking-wider">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -173,10 +173,10 @@ export default function EmailWebhooksPage() {
                 ["X-Bigbrosai-Event",     "send.recipient.accepted",       "The event type string"],
                 ["Content-Type",          "application/json",              "Always JSON"],
               ].map(([header, value, desc]) => (
-                <tr key={header} className="border-b dark:border-[#161b22] border-gray-100 last:border-0">
-                  <td className="px-4 py-2.5 font-mono text-[#58a6ff] text-xs whitespace-nowrap">{header}</td>
-                  <td className="px-4 py-2.5 font-mono dark:text-[#8b949e] text-gray-500 text-xs">{value}</td>
-                  <td className="px-4 py-2.5 dark:text-[#8b949e] text-gray-600 text-sm">{desc}</td>
+                <tr key={header} className="border-b dark:border-[var(--c-subtle)] border-gray-100 last:border-0">
+                  <td className="px-4 py-2.5 font-mono text-[var(--c-code)] text-xs whitespace-nowrap">{header}</td>
+                  <td className="px-4 py-2.5 font-mono dark:text-[var(--c-muted)] text-gray-500 text-xs">{value}</td>
+                  <td className="px-4 py-2.5 dark:text-[var(--c-muted)] text-gray-600 text-sm">{desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -185,31 +185,31 @@ export default function EmailWebhooksPage() {
       </DocSection>
 
       <DocSection title="Payload Shape">
-        <p className="text-sm dark:text-[#8b949e] text-gray-600 mb-3">
+        <p className="text-sm dark:text-[var(--c-muted)] text-gray-600 mb-3">
           The payload is forwarded as-is from the email relay. The top-level keys are{" "}
-          <code className="dark:text-[#79c0ff] text-blue-600">event</code> and{" "}
-          <code className="dark:text-[#79c0ff] text-blue-600">payload</code>. Inside{" "}
-          <code className="dark:text-[#79c0ff] text-blue-600">payload</code> you get{" "}
-          <code className="dark:text-[#79c0ff] text-blue-600">send</code>,{" "}
-          <code className="dark:text-[#79c0ff] text-blue-600">recipient</code>, and{" "}
-          <code className="dark:text-[#79c0ff] text-blue-600">attempt</code>.
+          <code className="dark:text-[var(--c-code)] text-emerald-600">event</code> and{" "}
+          <code className="dark:text-[var(--c-code)] text-emerald-600">payload</code>. Inside{" "}
+          <code className="dark:text-[var(--c-code)] text-emerald-600">payload</code> you get{" "}
+          <code className="dark:text-[var(--c-code)] text-emerald-600">send</code>,{" "}
+          <code className="dark:text-[var(--c-code)] text-emerald-600">recipient</code>, and{" "}
+          <code className="dark:text-[var(--c-code)] text-emerald-600">attempt</code>.
         </p>
         <CodeBlock lang="json" code={PAYLOAD_EXAMPLE} />
       </DocSection>
 
       <DocSection title="Verifying the Signature">
-        <p className="dark:text-[#8b949e] text-gray-600 text-sm mb-4">
+        <p className="dark:text-[var(--c-muted)] text-gray-600 text-sm mb-4">
           The signature is an HMAC-SHA256 of the <strong>raw request body</strong>, prefixed with{" "}
-          <code className="dark:text-[#79c0ff] text-blue-600">sha256=</code>. Always use a timing-safe comparison
+          <code className="dark:text-[var(--c-code)] text-emerald-600">sha256=</code>. Always use a timing-safe comparison
           and compute the HMAC over the raw bytes — not a re-serialised JSON string.
         </p>
         <div className="space-y-4">
           <div>
-            <p className="text-xs dark:text-[#8b949e] text-gray-500 mb-2 font-medium uppercase tracking-wider">Node.js</p>
+            <p className="text-xs dark:text-[var(--c-muted)] text-gray-500 mb-2 font-medium uppercase tracking-wider">Node.js</p>
             <CodeBlock lang="typescript" code={VERIFY_NODE} />
           </div>
           <div>
-            <p className="text-xs dark:text-[#8b949e] text-gray-500 mb-2 font-medium uppercase tracking-wider">Python</p>
+            <p className="text-xs dark:text-[var(--c-muted)] text-gray-500 mb-2 font-medium uppercase tracking-wider">Python</p>
             <CodeBlock lang="python" code={VERIFY_PYTHON} />
           </div>
         </div>

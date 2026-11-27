@@ -63,11 +63,11 @@ export const ALL_NAV_ITEMS = NAV_STRUCTURE.flatMap(s =>
 );
 
 export const METHOD_META: Record<string, { bg: string; text: string; border: string }> = {
-  GET:    { bg: "bg-emerald-500/10", text: "text-emerald-400", border: "border-emerald-500/30" },
-  POST:   { bg: "bg-blue-500/10",    text: "text-blue-400",    border: "border-blue-500/30"    },
-  PUT:    { bg: "bg-orange-500/10",  text: "text-orange-400",  border: "border-orange-500/30"  },
-  PATCH:  { bg: "bg-purple-500/10",  text: "text-purple-400",  border: "border-purple-500/30"  },
-  DELETE: { bg: "bg-red-500/10",     text: "text-red-400",     border: "border-red-500/30"     },
+  GET:    { bg: "bg-emerald-500/10", text: "text-emerald-700 dark:text-emerald-300", border: "border-emerald-500/30" },
+  POST:   { bg: "bg-sky-500/10",     text: "text-sky-700 dark:text-sky-300",         border: "border-sky-500/30"     },
+  PUT:    { bg: "bg-amber-500/10",   text: "text-amber-700 dark:text-amber-300",     border: "border-amber-500/30"   },
+  PATCH:  { bg: "bg-violet-500/10",  text: "text-violet-700 dark:text-violet-300",   border: "border-violet-500/30"  },
+  DELETE: { bg: "bg-red-500/10",     text: "text-red-700 dark:text-red-300",         border: "border-red-500/30"     },
 };
 
 export const CODE_TABS = ["curl", "nodejs", "python", "java", "php", "go"] as const;

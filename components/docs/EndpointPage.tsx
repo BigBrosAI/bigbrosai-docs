@@ -9,33 +9,33 @@ export function EndpointPage({ endpoint: ep }: { endpoint: ApiEndpoint }) {
   if (!ep) {
     return (
       <div className="flex flex-col items-center justify-center py-24 text-center">
-        <p className="dark:text-[#8b949e] text-gray-500 text-sm">This page is not yet available.</p>
+        <p className="dark:text-[var(--c-muted)] text-gray-500 text-sm">This page is not yet available.</p>
       </div>
     );
   }
   return (
     <div>
       {/* Title block */}
-      <div className="mb-8">
-        <div className="flex items-center gap-3 mb-3">
-          <MethodBadge method={ep.method} size="lg" />
-          <code className="dark:bg-[#161b22] bg-gray-100 border dark:border-[#21262d] border-gray-200 dark:text-[#8b949e] text-gray-500 px-3 py-1.5 rounded-lg text-sm font-mono">
+      <div className="mb-10">
+        <p className="mb-4 inline-flex items-center gap-2 font-mono text-[11.5px] font-medium uppercase tracking-[0.2em] text-brand-700 dark:text-brand-400">
+          <span className="h-px w-6 bg-brand-600/50" aria-hidden /> API reference
+        </p>
+        <h1 className="font-display text-[2.1rem] font-bold leading-[1.1] tracking-[-0.03em] text-ink dark:text-[var(--c-fg)] sm:text-[2.5rem]">{ep.title}</h1>
+        <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-600 dark:text-[var(--c-muted)]">{ep.subtitle}</p>
+        <div className="mt-6 flex items-center gap-3 overflow-x-auto rounded-2xl border border-gray-200 bg-white p-2 pr-4 shadow-float dark:border-[var(--c-line)] dark:bg-[var(--c-subtle)] dark:shadow-none">
+          <MethodBadge method={ep.method} size="lg" className="shrink-0" />
+          <code className="whitespace-nowrap font-mono text-[0.85rem] text-ink dark:text-[var(--c-fg)]">
+            <span className="text-ink-400 dark:text-[var(--c-faint)]">https://api.bigbrosai.com</span>
             {ep.endpoint}
           </code>
         </div>
-        <h1 className="text-2xl font-bold dark:text-[#e1e4e8] text-gray-800 mb-2">{ep.title}</h1>
-        <p className="dark:text-[#6a737d] text-gray-500">{ep.subtitle}</p>
+        {ep.description && <p className="mt-6 text-[0.95rem] leading-[1.75] text-ink-600 dark:text-[var(--c-muted)]">{ep.description}</p>}
       </div>
 
-      {ep.description && (
-        <p className="dark:text-[#8b949e] text-gray-600 leading-relaxed mb-8 text-[0.9rem]">{ep.description}</p>
-      )}
-
-      <div className="border-b dark:border-[#21262d] border-gray-200 mb-8" />
 
       {ep.params && ep.params.length > 0 && (
         <DocSection title="Request Body Parameters">
-          <div className="border dark:border-[#21262d] border-gray-200 rounded-lg overflow-hidden">
+          <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-[var(--c-line)] dark:bg-[var(--c-subtle)]">
             <EndpointTable params={ep.params} />
           </div>
         </DocSection>
@@ -43,7 +43,7 @@ export function EndpointPage({ endpoint: ep }: { endpoint: ApiEndpoint }) {
 
       {ep.queryParams && ep.queryParams.length > 0 && (
         <DocSection title="Query Parameters">
-          <div className="border dark:border-[#21262d] border-gray-200 rounded-lg overflow-hidden">
+          <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-[var(--c-line)] dark:bg-[var(--c-subtle)]">
             <EndpointTable params={ep.queryParams} />
           </div>
         </DocSection>

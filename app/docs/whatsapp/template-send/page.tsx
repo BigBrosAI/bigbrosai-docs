@@ -11,19 +11,19 @@ export default function Page() {
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-3">
           <div className="p-2 rounded-lg bg-green-500/10"><Send size={20} className="text-green-500" /></div>
-          <h1 className="text-2xl font-bold dark:text-[#e1e4e8] text-gray-800">Send a Template Message</h1>
+          <h1 className="text-2xl font-bold dark:text-[var(--c-fg)] text-gray-800">Send a Template Message</h1>
         </div>
-        <p className="dark:text-[#6a737d] text-gray-500">Send an approved WhatsApp template to a recipient from the dashboard</p>
+        <p className="dark:text-[var(--c-faint)] text-gray-500">Send an approved WhatsApp template to a recipient from the dashboard</p>
       </div>
 
-      <p className="dark:text-[#8b949e] text-gray-600 leading-relaxed mb-6">
+      <p className="dark:text-[var(--c-muted)] text-gray-600 leading-relaxed mb-6">
         Once a template is approved, you can send it to any opted-in recipient. From the dashboard
         you can send one-off messages manually, or use the API Campaign endpoint for server-to-server
         automated sends. This page covers the manual dashboard flow.
       </p>
 
       <DocSection title="Sending from the Dashboard">
-        <ol className="space-y-3 text-sm dark:text-[#8b949e] text-gray-600">
+        <ol className="space-y-3 text-sm dark:text-[var(--c-muted)] text-gray-600">
           {[
             "Go to your project dashboard → WhatsApp → Templates.",
             "Find the approved template you want to send.",
@@ -42,8 +42,8 @@ export default function Page() {
       </DocSection>
 
       <DocSection title="Template Variables">
-        <p className="text-sm dark:text-[#8b949e] text-gray-600 mb-3">
-          If your template body contains variables like <code className="dark:text-[#79c0ff] text-blue-600">{"{{1}}"}</code>,
+        <p className="text-sm dark:text-[var(--c-muted)] text-gray-600 mb-3">
+          If your template body contains variables like <code className="dark:text-[var(--c-code)] text-emerald-600">{"{{1}}"}</code>,
           you'll be prompted to fill them in before sending. The values are substituted in order.
         </p>
         <CodeBlock lang="bash" code={`# Template body
@@ -59,9 +59,9 @@ Hi Priya, your appointment on March 25 at 10:00 AM is confirmed.`} />
       </DocSection>
 
       <DocSection title="Sending via API">
-        <p className="text-sm dark:text-[#8b949e] text-gray-600">
+        <p className="text-sm dark:text-[var(--c-muted)] text-gray-600">
           For automated, server-to-server sends, use the API Campaign endpoint with your project
-          API key. See the <a href="/docs/whatsapp/api-campaign" className="text-blue-500 hover:underline">API Campaign</a> page
+          API key. See the <a href="/docs/whatsapp/api-campaign" className="text-emerald-500 hover:underline">API Campaign</a> page
           for the full reference and code examples.
         </p>
       </DocSection>

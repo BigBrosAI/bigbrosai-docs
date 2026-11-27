@@ -11,21 +11,21 @@ export default function WebhookSetupPage() {
     <div>
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-3">
-          <div className="p-2 rounded-lg bg-[#1f6feb]/10"><LinkIcon size={20} className="text-[#58a6ff]" /></div>
-          <h1 className="text-2xl font-bold text-[#e1e4e8]">Webhook Setup</h1>
+          <div className="p-2 rounded-lg bg-[color-mix(in_srgb,var(--c-accent)_10%,transparent)]"><LinkIcon size={20} className="text-[var(--c-code)]" /></div>
+          <h1 className="text-2xl font-bold text-[var(--c-fg)]">Webhook Setup</h1>
         </div>
-        <p className="text-[#6a737d]">Configure endpoints to receive real-time event notifications</p>
+        <p className="text-[var(--c-faint)]">Configure endpoints to receive real-time event notifications</p>
       </div>
 
       <DocSection title="WhatsApp Webhooks">
-        <p className="text-[#8b949e] text-sm leading-relaxed mb-3">
+        <p className="text-[var(--c-muted)] text-sm leading-relaxed mb-3">
           WhatsApp webhooks are configured directly in your Meta App settings. Meta sends events to your registered URL.
-          See the <Link href="/docs/whatsapp/webhooks" className="text-[#58a6ff] hover:underline">WhatsApp Webhooks</Link> page for setup details.
+          See the <Link href="/docs/whatsapp/webhooks" className="text-[var(--c-code)] hover:underline">WhatsApp Webhooks</Link> page for setup details.
         </p>
       </DocSection>
 
       <DocSection title="Email Webhooks">
-        <p className="text-[#8b949e] text-sm leading-relaxed mb-3">
+        <p className="text-[var(--c-muted)] text-sm leading-relaxed mb-3">
           Register your callback URL using the Email Webhook Config endpoint. A signing secret is returned — use it to verify incoming payloads.
         </p>
         <CodeBlock lang="bash" code={`curl -X POST https://api.bigbrosai.com/api/v1/email/webhook/config \\
@@ -45,9 +45,9 @@ export default function WebhookSetupPage() {
       "send.recipient.suppressed"
     ]
   }'`} />
-        <p className="text-[#8b949e] text-sm mt-3 leading-relaxed">
-          The response includes a <code className="text-[#79c0ff] bg-[#161b22] px-1 rounded text-xs font-mono border border-[#21262d]">secret</code> — store it securely.
-          It is shown only once and used to verify the <code className="text-[#79c0ff] bg-[#161b22] px-1 rounded text-xs font-mono border border-[#21262d]">X-Bigbrosai-Signature</code> header on incoming events.
+        <p className="text-[var(--c-muted)] text-sm mt-3 leading-relaxed">
+          The response includes a <code className="text-[var(--c-code)] bg-[var(--c-subtle)] px-1 rounded text-xs font-mono border border-[var(--c-line)]">secret</code> — store it securely.
+          It is shown only once and used to verify the <code className="text-[var(--c-code)] bg-[var(--c-subtle)] px-1 rounded text-xs font-mono border border-[var(--c-line)]">X-Bigbrosai-Signature</code> header on incoming events.
         </p>
       </DocSection>
 

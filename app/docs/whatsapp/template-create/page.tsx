@@ -11,12 +11,12 @@ export default function Page() {
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-3">
           <div className="p-2 rounded-lg bg-orange-500/10"><LayoutTemplate size={20} className="text-orange-500" /></div>
-          <h1 className="text-2xl font-bold dark:text-[#e1e4e8] text-gray-800">Create a Message Template</h1>
+          <h1 className="text-2xl font-bold dark:text-[var(--c-fg)] text-gray-800">Create a Message Template</h1>
         </div>
-        <p className="dark:text-[#6a737d] text-gray-500">Build and submit WhatsApp message templates for Meta approval</p>
+        <p className="dark:text-[var(--c-faint)] text-gray-500">Build and submit WhatsApp message templates for Meta approval</p>
       </div>
 
-      <p className="dark:text-[#8b949e] text-gray-600 leading-relaxed mb-6">
+      <p className="dark:text-[var(--c-muted)] text-gray-600 leading-relaxed mb-6">
         WhatsApp requires all business-initiated messages to use pre-approved templates. Templates
         define the structure of your message — the header, body, footer, and buttons. You create
         them in the dashboard and submit them to Meta for review. Once approved, you can send them
@@ -24,12 +24,12 @@ export default function Page() {
       </p>
 
       <DocSection title="Template Structure">
-        <div className="overflow-x-auto border dark:border-[#21262d] border-gray-200 rounded-lg">
+        <div className="overflow-x-auto border dark:border-[var(--c-line)] border-gray-200 rounded-lg">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b dark:border-[#21262d] border-gray-200">
+              <tr className="border-b dark:border-[var(--c-line)] border-gray-200">
                 {["Component", "Required", "Description"].map(h => (
-                  <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold dark:text-[#8b949e] text-gray-500 uppercase tracking-wider">{h}</th>
+                  <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold dark:text-[var(--c-muted)] text-gray-500 uppercase tracking-wider">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -40,10 +40,10 @@ export default function Page() {
                 ["Footer", "No",  "Optional small text at the bottom of the message."],
                 ["Buttons","No",  "Up to 3 buttons: Quick Reply, Call to Action (URL or phone)."],
               ].map(([comp, req, desc]) => (
-                <tr key={comp} className="border-b dark:border-[#161b22] border-gray-100 last:border-0">
+                <tr key={comp} className="border-b dark:border-[var(--c-subtle)] border-gray-100 last:border-0">
                   <td className="px-4 py-2.5 font-mono text-orange-500 text-xs font-semibold">{comp}</td>
-                  <td className={`px-4 py-2.5 text-xs font-semibold ${req === "Yes" ? "text-green-500" : "dark:text-[#8b949e] text-gray-500"}`}>{req}</td>
-                  <td className="px-4 py-2.5 dark:text-[#8b949e] text-gray-600">{desc}</td>
+                  <td className={`px-4 py-2.5 text-xs font-semibold ${req === "Yes" ? "text-green-500" : "dark:text-[var(--c-muted)] text-gray-500"}`}>{req}</td>
+                  <td className="px-4 py-2.5 dark:text-[var(--c-muted)] text-gray-600">{desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -52,12 +52,12 @@ export default function Page() {
       </DocSection>
 
       <DocSection title="Template Categories">
-        <div className="overflow-x-auto border dark:border-[#21262d] border-gray-200 rounded-lg">
+        <div className="overflow-x-auto border dark:border-[var(--c-line)] border-gray-200 rounded-lg">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b dark:border-[#21262d] border-gray-200">
+              <tr className="border-b dark:border-[var(--c-line)] border-gray-200">
                 {["Category", "Use Case"].map(h => (
-                  <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold dark:text-[#8b949e] text-gray-500 uppercase tracking-wider">{h}</th>
+                  <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold dark:text-[var(--c-muted)] text-gray-500 uppercase tracking-wider">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -67,9 +67,9 @@ export default function Page() {
                 ["MARKETING",     "Promotional messages — offers, announcements, re-engagement."],
                 ["AUTHENTICATION","One-time passwords and verification codes."],
               ].map(([cat, use]) => (
-                <tr key={cat} className="border-b dark:border-[#161b22] border-gray-100 last:border-0">
+                <tr key={cat} className="border-b dark:border-[var(--c-subtle)] border-gray-100 last:border-0">
                   <td className="px-4 py-2.5 font-mono text-orange-500 text-xs font-semibold">{cat}</td>
-                  <td className="px-4 py-2.5 dark:text-[#8b949e] text-gray-600">{use}</td>
+                  <td className="px-4 py-2.5 dark:text-[var(--c-muted)] text-gray-600">{use}</td>
                 </tr>
               ))}
             </tbody>
@@ -78,9 +78,9 @@ export default function Page() {
       </DocSection>
 
       <DocSection title="Using Variables">
-        <p className="text-sm dark:text-[#8b949e] text-gray-600 mb-3">
-          Use <code className="dark:text-[#79c0ff] text-blue-600">{"{{1}}"}</code>, <code className="dark:text-[#79c0ff] text-blue-600">{"{{2}}"}</code>, etc.
-          as placeholders in your body text. When sending, you provide the actual values in order via <code className="dark:text-[#79c0ff] text-blue-600">templateParams</code>.
+        <p className="text-sm dark:text-[var(--c-muted)] text-gray-600 mb-3">
+          Use <code className="dark:text-[var(--c-code)] text-emerald-600">{"{{1}}"}</code>, <code className="dark:text-[var(--c-code)] text-emerald-600">{"{{2}}"}</code>, etc.
+          as placeholders in your body text. When sending, you provide the actual values in order via <code className="dark:text-[var(--c-code)] text-emerald-600">templateParams</code>.
         </p>
         <CodeBlock lang="bash" code={`# Template body
 Hello {{1}}, your order {{2}} has been shipped!
@@ -93,7 +93,7 @@ Hello Rahul, your order #ORD-12345 has been shipped!`} />
       </DocSection>
 
       <DocSection title="Approval Process">
-        <ol className="space-y-3 text-sm dark:text-[#8b949e] text-gray-600">
+        <ol className="space-y-3 text-sm dark:text-[var(--c-muted)] text-gray-600">
           {[
             "Create your template in the dashboard → WhatsApp → Templates → New Template.",
             "Fill in the name, category, language, and components.",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Terminal, Code2 } from "lucide-react";
+import { BrandIcon } from "@/components/ui/BrandIcons";
 import { cn } from "@/lib/utils";
 import { CodeBlock } from "./CodeBlock";
 import { CODE_TABS, CODE_TAB_LABELS, CODE_TAB_LANG } from "@/lib/nav";
@@ -19,27 +19,30 @@ export function ApiTabs({ examples, className }: ApiTabsProps) {
   if (available.length === 0) return null;
 
   const icons: Record<string, React.ReactNode> = {
-    curl: <Terminal size={13} />, nodejs: <Code2 size={13} />,
-    python: <Code2 size={13} />, java: <Code2 size={13} />,
-    php: <Code2 size={13} />, go: <Code2 size={13} />,
+    curl: <BrandIcon slug="curl" color="#BEF264" className="h-3.5 w-3.5" />,
+    nodejs: <BrandIcon slug="nodedotjs" className="h-3.5 w-3.5" />,
+    python: <BrandIcon slug="python" color="#7DD3FC" className="h-3.5 w-3.5" />,
+    java: <BrandIcon slug="openjdk" color="#FDBA74" className="h-3.5 w-3.5" />,
+    php: <BrandIcon slug="php" color="#C4B5FD" className="h-3.5 w-3.5" />,
+    go: <BrandIcon slug="go" className="h-3.5 w-3.5" />,
   };
 
   return (
-    <div className={cn("rounded-lg overflow-hidden border dark:border-[#21262d] border-gray-200", className)}>
+    <div className={cn("overflow-hidden rounded-2xl border border-[#173A2D] bg-[#0B2E23] shadow-[0_20px_40px_-24px_rgba(11,46,35,0.55)]", className)}>
       {/* Tab bar */}
-      <div className="flex dark:bg-[#161b22] bg-gray-50 border-b dark:border-[#21262d] border-gray-200 overflow-x-auto">
+      <div className="flex overflow-x-auto border-b border-white/10 bg-[#0F3A2C] px-2">
         {available.map((tab) => (
           <button key={tab} onClick={() => setActive(tab)}
-            className={cn("flex items-center gap-1.5 px-4 py-2.5 text-xs font-mono whitespace-nowrap transition-all duration-150 border-b-2",
+            className={cn("flex items-center gap-1.5 whitespace-nowrap border-b-2 px-3.5 py-2.5 font-mono text-xs transition-colors duration-150",
               active === tab
-                ? "dark:bg-[#0d1117] bg-white dark:text-[#e1e4e8] text-gray-800 border-green-500"
-                : "dark:text-[#8b949e] text-gray-500 border-transparent hover:dark:text-[#c9d1d9] hover:text-gray-700"
+                ? "border-[#BEF264] text-white"
+                : "border-transparent text-white/50 hover:text-white/80"
             )}>
             {icons[tab]} {CODE_TAB_LABELS[tab]}
           </button>
         ))}
       </div>
-      <CodeBlock code={examples[active] ?? ""} lang={CODE_TAB_LANG[active]} className="rounded-none border-0" />
+      <CodeBlock code={examples[active] ?? ""} lang={CODE_TAB_LANG[active]} className="rounded-none border-0 shadow-none" />
     </div>
   );
 }

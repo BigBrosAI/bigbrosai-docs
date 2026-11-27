@@ -1,34 +1,103 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Theme variables. Older pages use `[var(--c-*)]` classes; each variable has a light
+ * value (default, matching bigbrosai.com) and a forest-dark value.
+ */
+:root {
+  --c-bg: #ffffff;
+  --c-subtle: #f5f8f6;
+  --c-inset: #eef3f0;
+  --c-line: #e3ebe6;
+  --c-line-strong: #d3ded7;
+  --c-fg: #0b1f17;
+  --c-fg-soft: #2c3b34;
+  --c-muted: #41524a;
+  --c-faint: #5e6e66;
+  --c-code: #15803d;
+  --c-accent: #16a34a;
+  --c-accent-strong: #15803d;
+  --c-page: #f7faf8;
+}
+.dark {
+  --c-bg: #07140f;
+  --c-subtle: #0d211a;
+  --c-inset: #10281f;
+  --c-line: #18352a;
+  --c-line-strong: #23483a;
+  --c-fg: #e8f1ec;
+  --c-fg-soft: #d3e2da;
+  --c-muted: #9cb3a8;
+  --c-faint: #7c9488;
+  --c-code: #86efac;
+  --c-accent: #22c55e;
+  --c-accent-strong: #16a34a;
+  --c-page: #07140f;
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
-/* ── DARK (default) ── */
 body {
-  background: #0d1117;
-  color: #e1e4e8;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--c-page);
+  color: var(--c-fg);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* ── LIGHT ── */
-html:not(.dark) body {
-  background: #ffffff;
-  color: #24292e;
-}
+h1, h2, h3, h4 { font-family: var(--font-display), var(--font-inter), sans-serif; letter-spacing: -0.02em; }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
-html:not(.dark) ::-webkit-scrollbar-thumb { background: #d0d7de; }
+::-webkit-scrollbar-thumb { background: var(--c-line-strong); border-radius: 3px; }
 
-::selection { background: #22c55e33; color: #24292e; }
-html.dark ::selection { background: #1f6feb44; color: #e1e4e8; }
+::selection { background: #bef26466; color: #0b1f17; }
+.dark ::selection { background: #16a34a55; color: #e8f1ec; }
+
+/* Brand backgrounds, as on bigbrosai.com */
+.bg-mesh {
+  background:
+    radial-gradient(60% 50% at 15% 0%, rgba(190, 242, 100, 0.22), transparent 70%),
+    radial-gradient(50% 45% at 90% 10%, rgba(34, 197, 94, 0.16), transparent 70%),
+    linear-gradient(180deg, #f0fdf4 0%, transparent 100%);
+}
+.dark .bg-mesh {
+  background:
+    radial-gradient(60% 50% at 15% 0%, rgba(190, 242, 100, 0.08), transparent 70%),
+    radial-gradient(50% 45% at 90% 10%, rgba(34, 197, 94, 0.12), transparent 70%);
+}
+.bg-dots { background-image: radial-gradient(rgba(11, 46, 35, 0.09) 1px, transparent 1px); background-size: 22px 22px; }
+.dark .bg-dots { background-image: radial-gradient(rgba(232, 241, 236, 0.06) 1px, transparent 1px); }
+
+.text-gradient-brand { color: #15803d; }
+.dark .text-gradient-brand { color: #4ade80; }
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .text-gradient-brand {
+    background: linear-gradient(90deg, #15803d, #16a34a 45%, #65a30d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .text-gradient-brand { background: linear-gradient(90deg, #4ade80, #bef264); -webkit-background-clip: text; background-clip: text; }
+}
+
+/* Inline code in prose */
+.doc-prose code:not(pre code) {
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+  background: var(--c-inset);
+  border: 1px solid var(--c-line);
+  color: var(--c-code);
+  font-size: 0.85em;
+}
 
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.animate-fade-in { animation: fadeIn 0.2s ease-out; }
+.animate-fade-in { animation: fadeIn 0.25s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float, .animate-fade-in { animation: none !important; }
+}

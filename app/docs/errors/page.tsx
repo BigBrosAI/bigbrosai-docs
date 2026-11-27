@@ -27,13 +27,13 @@ export default function ErrorsPage() {
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-3">
           <div className="p-2 rounded-lg bg-red-500/10"><AlertCircle size={20} className="text-red-400" /></div>
-          <h1 className="text-2xl font-bold text-[#e1e4e8]">Error Codes</h1>
+          <h1 className="text-2xl font-bold text-[var(--c-fg)]">Error Codes</h1>
         </div>
-        <p className="text-[#6a737d]">Comprehensive guide to API error responses</p>
+        <p className="text-[var(--c-faint)]">Comprehensive guide to API error responses</p>
       </div>
-      <p className="text-[#8b949e] leading-relaxed mb-8">
+      <p className="text-[var(--c-muted)] leading-relaxed mb-8">
         All errors return a consistent JSON envelope. Use the HTTP status code and the{" "}
-        <code className="text-[#79c0ff] bg-[#161b22] px-1.5 py-0.5 rounded text-xs border border-[#21262d] font-mono">error</code>{" "}
+        <code className="text-[var(--c-code)] bg-[var(--c-subtle)] px-1.5 py-0.5 rounded text-xs border border-[var(--c-line)] font-mono">error</code>{" "}
         array for machine-readable error handling in your application logic.
       </p>
       <DocSection title="Error Response Format">
@@ -46,23 +46,23 @@ export default function ErrorsPage() {
 }`} />
       </DocSection>
       <DocSection title="Error Reference">
-        <div className="overflow-x-auto border border-[#21262d] rounded-lg">
+        <div className="overflow-x-auto border border-[var(--c-line)] rounded-lg">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-[#21262d]">
+              <tr className="border-b border-[var(--c-line)]">
                 {["Code", "HTTP Status", "Description"].map(h => (
-                  <th key={h} className="px-3 py-2.5 text-left text-[0.7rem] font-semibold text-[#8b949e] uppercase tracking-wider">{h}</th>
+                  <th key={h} className="px-3 py-2.5 text-left text-[0.7rem] font-semibold text-[var(--c-muted)] uppercase tracking-wider">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {ERRORS.map((e, i) => (
-                <tr key={i} className="border-b border-[#161b22] hover:bg-[#161b22]/50 transition-colors">
+                <tr key={i} className="border-b border-[var(--c-subtle)] hover:bg-[color-mix(in_srgb,var(--c-subtle)_50%,transparent)] transition-colors">
                   <td className="px-3 py-2.5">
-                    <code className="bg-[#161b22] text-[#f97583] px-1.5 py-0.5 rounded text-[0.75rem] font-mono border border-[#21262d]">{e.code}</code>
+                    <code className="bg-[var(--c-subtle)] text-[#f97583] px-1.5 py-0.5 rounded text-[0.75rem] font-mono border border-[var(--c-line)]">{e.code}</code>
                   </td>
                   <td className={`px-3 py-2.5 font-mono text-sm font-semibold ${statusColor(e.status)}`}>{e.status}</td>
-                  <td className="px-3 py-2.5 text-[#8b949e] text-sm">{e.desc}</td>
+                  <td className="px-3 py-2.5 text-[var(--c-muted)] text-sm">{e.desc}</td>
                 </tr>
               ))}
             </tbody>

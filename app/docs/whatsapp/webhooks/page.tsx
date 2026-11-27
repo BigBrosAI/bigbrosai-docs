@@ -137,12 +137,12 @@ export default function WhatsAppWebhooksPage() {
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-3">
           <div className="p-2 rounded-lg bg-[#25d366]/10"><Webhook size={20} className="text-[#25d366]" /></div>
-          <h1 className="text-2xl font-bold text-[#e1e4e8]">WhatsApp Webhooks</h1>
+          <h1 className="text-2xl font-bold text-[var(--c-fg)]">WhatsApp Webhooks</h1>
         </div>
-        <p className="text-[#6a737d]">Receive inbound messages and delivery status updates in real time</p>
+        <p className="text-[var(--c-faint)]">Receive inbound messages and delivery status updates in real time</p>
       </div>
 
-      <p className="text-[#8b949e] leading-relaxed mb-6">
+      <p className="text-[var(--c-muted)] leading-relaxed mb-6">
         BigBrosAI forwards WhatsApp events from Meta to your configured callback URL. You receive
         inbound messages from users, delivery receipts, and template status updates — all as JSON
         POST requests to your server.
@@ -150,7 +150,7 @@ export default function WhatsAppWebhooksPage() {
 
       {/* How it works */}
       <DocSection title="How It Works">
-        <ol className="space-y-3 text-sm text-[#8b949e]">
+        <ol className="space-y-3 text-sm text-[var(--c-muted)]">
           {[
             "Configure your callback URL in the dashboard (Settings → WhatsApp → Webhooks).",
             "Meta sends a GET request to verify your URL — your server must echo back the challenge.",
@@ -168,20 +168,20 @@ export default function WhatsAppWebhooksPage() {
 
       {/* Event types */}
       <DocSection title="Event Types">
-        <div className="overflow-x-auto border border-[#21262d] rounded-lg">
+        <div className="overflow-x-auto border border-[var(--c-line)] rounded-lg">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-[#21262d]">
+              <tr className="border-b border-[var(--c-line)]">
                 {["Event", "Description"].map(h => (
-                  <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold text-[#8b949e] uppercase tracking-wider">{h}</th>
+                  <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold text-[var(--c-muted)] uppercase tracking-wider">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {EVENTS.map(({ event, desc }) => (
-                <tr key={event} className="border-b border-[#161b22] last:border-0">
-                  <td className="px-4 py-2.5 font-mono text-[#79c0ff] text-xs whitespace-nowrap">{event}</td>
-                  <td className="px-4 py-2.5 text-[#8b949e] text-sm">{desc}</td>
+                <tr key={event} className="border-b border-[var(--c-subtle)] last:border-0">
+                  <td className="px-4 py-2.5 font-mono text-[var(--c-code)] text-xs whitespace-nowrap">{event}</td>
+                  <td className="px-4 py-2.5 text-[var(--c-muted)] text-sm">{desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -200,18 +200,18 @@ export default function WhatsAppWebhooksPage() {
 
       {/* Webhook handler */}
       <DocSection title="Handling Webhooks">
-        <p className="text-[#8b949e] text-sm mb-4">
-          Your endpoint must handle both a <code className="text-[#79c0ff]">GET</code> (verification) and a{" "}
-          <code className="text-[#79c0ff]">POST</code> (events) at the same path.
+        <p className="text-[var(--c-muted)] text-sm mb-4">
+          Your endpoint must handle both a <code className="text-[var(--c-code)]">GET</code> (verification) and a{" "}
+          <code className="text-[var(--c-code)]">POST</code> (events) at the same path.
         </p>
 
         <div className="space-y-4">
           <div>
-            <p className="text-xs text-[#8b949e] mb-2 font-medium uppercase tracking-wider">Node.js</p>
+            <p className="text-xs text-[var(--c-muted)] mb-2 font-medium uppercase tracking-wider">Node.js</p>
             <CodeBlock lang="typescript" code={HANDLER_NODE} />
           </div>
           <div>
-            <p className="text-xs text-[#8b949e] mb-2 font-medium uppercase tracking-wider">Python</p>
+            <p className="text-xs text-[var(--c-muted)] mb-2 font-medium uppercase tracking-wider">Python</p>
             <CodeBlock lang="python" code={HANDLER_PYTHON} />
           </div>
         </div>
@@ -219,12 +219,12 @@ export default function WhatsAppWebhooksPage() {
 
       {/* Message types */}
       <DocSection title="Supported Inbound Message Types">
-        <div className="overflow-x-auto border border-[#21262d] rounded-lg">
+        <div className="overflow-x-auto border border-[var(--c-line)] rounded-lg">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-[#21262d]">
+              <tr className="border-b border-[var(--c-line)]">
                 {["type", "Description"].map(h => (
-                  <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold text-[#8b949e] uppercase tracking-wider">{h}</th>
+                  <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold text-[var(--c-muted)] uppercase tracking-wider">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -239,9 +239,9 @@ export default function WhatsAppWebhooksPage() {
                 ["button",   "Quick-reply button tap — msg.button.text + payload"],
                 ["interactive", "List reply or button reply — msg.interactive.type"],
               ].map(([type, desc]) => (
-                <tr key={type} className="border-b border-[#161b22] last:border-0">
-                  <td className="px-4 py-2.5 font-mono text-[#79c0ff] text-xs">{type}</td>
-                  <td className="px-4 py-2.5 text-[#8b949e] text-sm">{desc}</td>
+                <tr key={type} className="border-b border-[var(--c-subtle)] last:border-0">
+                  <td className="px-4 py-2.5 font-mono text-[var(--c-code)] text-xs">{type}</td>
+                  <td className="px-4 py-2.5 text-[var(--c-muted)] text-sm">{desc}</td>
                 </tr>
               ))}
             </tbody>

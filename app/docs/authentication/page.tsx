@@ -10,15 +10,15 @@ export default function AuthPage() {
     <div>
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-3">
-          <div className="p-2 rounded-lg bg-[#1f6feb]/10"><KeyRound size={20} className="text-[#58a6ff]" /></div>
-          <h1 className="text-2xl font-bold text-[#e1e4e8]">Authentication</h1>
+          <div className="p-2 rounded-lg bg-[color-mix(in_srgb,var(--c-accent)_10%,transparent)]"><KeyRound size={20} className="text-[var(--c-code)]" /></div>
+          <h1 className="text-2xl font-bold text-[var(--c-fg)]">Authentication</h1>
         </div>
-        <p className="text-[#6a737d]">Authenticate every request with your project API key</p>
+        <p className="text-[var(--c-faint)]">Authenticate every request with your project API key</p>
       </div>
 
-      <p className="text-[#8b949e] leading-relaxed mb-8">
+      <p className="text-[var(--c-muted)] leading-relaxed mb-8">
         All public API endpoints authenticate via the{" "}
-        <code className="text-[#79c0ff] bg-[#161b22] px-1.5 py-0.5 rounded text-xs border border-[#21262d] font-mono">bigbrosai-api-key</code>{" "}
+        <code className="text-[var(--c-code)] bg-[var(--c-subtle)] px-1.5 py-0.5 rounded text-xs border border-[var(--c-line)] font-mono">bigbrosai-api-key</code>{" "}
         request header. There is no OAuth or JWT required for client integrations.
       </p>
 
@@ -38,12 +38,12 @@ export default function AuthPage() {
       </DocSection>
 
       <DocSection title="API Key Types">
-        <div className="overflow-x-auto border border-[#21262d] rounded-lg">
+        <div className="overflow-x-auto border border-[var(--c-line)] rounded-lg">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-[#21262d]">
+              <tr className="border-b border-[var(--c-line)]">
                 {["Prefix", "Environment", "Behaviour"].map(h => (
-                  <th key={h} className="px-3 py-2.5 text-left text-[0.7rem] font-semibold text-[#8b949e] uppercase tracking-wider">{h}</th>
+                  <th key={h} className="px-3 py-2.5 text-left text-[0.7rem] font-semibold text-[var(--c-muted)] uppercase tracking-wider">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -51,10 +51,10 @@ export default function AuthPage() {
               {[
                 ["live_", "Production", "Real message delivery, charges apply"],
               ].map(([prefix, env, behaviour], i) => (
-                <tr key={i} className="border-b border-[#161b22] last:border-0">
-                  <td className="px-3 py-2.5 font-mono text-[#79c0ff] text-sm">{prefix}</td>
-                  <td className="px-3 py-2.5 text-[#8b949e] text-sm">{env}</td>
-                  <td className="px-3 py-2.5 text-[#8b949e] text-sm">{behaviour}</td>
+                <tr key={i} className="border-b border-[var(--c-subtle)] last:border-0">
+                  <td className="px-3 py-2.5 font-mono text-[var(--c-code)] text-sm">{prefix}</td>
+                  <td className="px-3 py-2.5 text-[var(--c-muted)] text-sm">{env}</td>
+                  <td className="px-3 py-2.5 text-[var(--c-muted)] text-sm">{behaviour}</td>
                 </tr>
               ))}
             </tbody>
@@ -63,16 +63,16 @@ export default function AuthPage() {
       </DocSection>
 
       <DocSection title="Generating a Key">
-        <p className="text-[#8b949e] text-sm leading-relaxed">
-          Go to <span className="text-[#c9d1d9]">dashboard.bigbrosai.com</span> → your project → <span className="text-[#c9d1d9]">Settings → API Keys → Generate New Key</span>.
+        <p className="text-[var(--c-muted)] text-sm leading-relaxed">
+          Go to <span className="text-[var(--c-fg-soft)]">dashboard.bigbrosai.com</span> → your project → <span className="text-[var(--c-fg-soft)]">Settings → API Keys → Generate New Key</span>.
           Copy it immediately — it will not be shown again.
         </p>
       </DocSection>
 
       <DocSection title="Revoking a Key">
-        <p className="text-[#8b949e] text-sm leading-relaxed">
+        <p className="text-[var(--c-muted)] text-sm leading-relaxed">
           If a key is compromised, revoke it from the dashboard immediately. Any request using a revoked key will receive a{" "}
-          <code className="text-[#79c0ff]">401 Unauthorized</code> response.
+          <code className="text-[var(--c-code)]">401 Unauthorized</code> response.
         </p>
       </DocSection>
     </div>

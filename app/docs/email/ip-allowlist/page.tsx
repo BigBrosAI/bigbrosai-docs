@@ -11,24 +11,24 @@ export default function Page() {
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-3">
           <div className="p-2 rounded-lg bg-red-500/10"><Shield size={20} className="text-red-500" /></div>
-          <h1 className="text-2xl font-bold dark:text-[#e1e4e8] text-gray-800">IP Allowlist</h1>
+          <h1 className="text-2xl font-bold dark:text-[var(--c-fg)] text-gray-800">IP Allowlist</h1>
         </div>
-        <p className="dark:text-[#6a737d] text-gray-500">Restrict email sending to specific IP addresses for extra security</p>
+        <p className="dark:text-[var(--c-faint)] text-gray-500">Restrict email sending to specific IP addresses for extra security</p>
       </div>
 
-      <p className="dark:text-[#8b949e] text-gray-600 leading-relaxed mb-6">
+      <p className="dark:text-[var(--c-muted)] text-gray-600 leading-relaxed mb-6">
         The IP allowlist lets you lock down your project's email sending API so that only requests
         originating from specific IP addresses or CIDR ranges are accepted. This is an optional but
         recommended security layer for production environments where your sending server has a fixed IP.
       </p>
 
       <DocSection title="How It Works">
-        <p className="text-sm dark:text-[#8b949e] text-gray-600 mb-4">
+        <p className="text-sm dark:text-[var(--c-muted)] text-gray-600 mb-4">
           When IP restriction is enabled for a project, any call to the Send Email API from an IP
-          not on the allowlist will be rejected with a <code className="dark:text-[#79c0ff] text-blue-600">403 Forbidden</code> response,
+          not on the allowlist will be rejected with a <code className="dark:text-[var(--c-code)] text-emerald-600">403 Forbidden</code> response,
           even if the API key is valid. This prevents your API key from being misused if it's ever leaked.
         </p>
-        <ol className="space-y-3 text-sm dark:text-[#8b949e] text-gray-600">
+        <ol className="space-y-3 text-sm dark:text-[var(--c-muted)] text-gray-600">
           {[
             "Go to your project dashboard → Email → Settings → IP Allowlist.",
             "Add the IP addresses or CIDR ranges of your sending servers.",
@@ -55,7 +55,7 @@ export default function Page() {
       </DocSection>
 
       <DocSection title="Disabling the Restriction">
-        <p className="text-sm dark:text-[#8b949e] text-gray-600">
+        <p className="text-sm dark:text-[var(--c-muted)] text-gray-600">
           You can disable IP restriction at any time from the same settings page. When disabled,
           any IP can call the Send Email API as long as the API key is valid. The saved IP list
           is preserved so you can re-enable it later without re-entering the addresses.

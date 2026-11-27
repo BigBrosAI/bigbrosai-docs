@@ -10,24 +10,24 @@ export default function Page() {
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-3">
           <div className="p-2 rounded-lg bg-green-500/10"><BadgeCheck size={20} className="text-green-500" /></div>
-          <h1 className="text-2xl font-bold dark:text-[#e1e4e8] text-gray-800">Business Verification</h1>
+          <h1 className="text-2xl font-bold dark:text-[var(--c-fg)] text-gray-800">Business Verification</h1>
         </div>
-        <p className="dark:text-[#6a737d] text-gray-500">Verify your business with Meta to unlock higher messaging limits</p>
+        <p className="dark:text-[var(--c-faint)] text-gray-500">Verify your business with Meta to unlock higher messaging limits</p>
       </div>
 
-      <p className="dark:text-[#8b949e] text-gray-600 leading-relaxed mb-6">
+      <p className="dark:text-[var(--c-muted)] text-gray-600 leading-relaxed mb-6">
         Meta requires businesses to complete a verification process before they can access higher
         messaging tiers and certain WhatsApp Business API features. Verification confirms your
         business identity and increases trust with Meta's systems.
       </p>
 
       <DocSection title="Why Verify?">
-        <div className="overflow-x-auto border dark:border-[#21262d] border-gray-200 rounded-lg">
+        <div className="overflow-x-auto border dark:border-[var(--c-line)] border-gray-200 rounded-lg">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b dark:border-[#21262d] border-gray-200">
+              <tr className="border-b dark:border-[var(--c-line)] border-gray-200">
                 {["Without Verification", "With Verification"].map(h => (
-                  <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold dark:text-[#8b949e] text-gray-500 uppercase tracking-wider">{h}</th>
+                  <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold dark:text-[var(--c-muted)] text-gray-500 uppercase tracking-wider">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -37,8 +37,8 @@ export default function Page() {
                 ["Cannot request Official Business Account", "Eligible for Official Business Account (green tick)"],
                 ["Limited template categories", "Access to all template categories"],
               ].map(([without, with_], i) => (
-                <tr key={i} className="border-b dark:border-[#161b22] border-gray-100 last:border-0">
-                  <td className="px-4 py-2.5 dark:text-[#8b949e] text-gray-600 text-sm">{without}</td>
+                <tr key={i} className="border-b dark:border-[var(--c-subtle)] border-gray-100 last:border-0">
+                  <td className="px-4 py-2.5 dark:text-[var(--c-muted)] text-gray-600 text-sm">{without}</td>
                   <td className="px-4 py-2.5 text-green-500 text-sm">{with_}</td>
                 </tr>
               ))}
@@ -48,7 +48,7 @@ export default function Page() {
       </DocSection>
 
       <DocSection title="Verification Process">
-        <ol className="space-y-3 text-sm dark:text-[#8b949e] text-gray-600">
+        <ol className="space-y-3 text-sm dark:text-[var(--c-muted)] text-gray-600">
           {[
             "Go to your project dashboard → WhatsApp → Business Verification.",
             "Click Submit for Verification — this opens the Meta Business Manager flow.",
@@ -66,13 +66,13 @@ export default function Page() {
       </DocSection>
 
       <DocSection title="Accepted Documents">
-        <ul className="space-y-2 text-sm dark:text-[#8b949e] text-gray-600 ml-4 list-disc">
+        <ul className="space-y-2 text-sm dark:text-[var(--c-muted)] text-gray-600 ml-4 list-disc">
           <li>Business registration certificate</li>
           <li>Tax registration document (GST, VAT, EIN, etc.)</li>
           <li>Utility bill or bank statement showing business name and address</li>
           <li>Government-issued business license</li>
         </ul>
-        <p className="text-sm dark:text-[#8b949e] text-gray-600 mt-3">
+        <p className="text-sm dark:text-[var(--c-muted)] text-gray-600 mt-3">
           Documents must be in English or accompanied by a certified translation. Accepted formats: PDF, JPG, PNG.
         </p>
       </DocSection>

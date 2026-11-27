@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useTheme } from "next-themes";
 
 interface CodeBlockProps {
   code: string;
@@ -153,37 +152,23 @@ function tokenizeGenericLine(line: string, lang: string): Token[] {
   return tokens;
 }
 
-// Color map for dark theme
-const DARK_COLORS: Record<string, string> = {
-  keyword:    "#f97583",
-  string:     "#a5d6ff",
-  comment:    "#6a737d",
-  number:     "#f97583",
-  key:        "#79c0ff",
-  "value-str":"#a5d6ff",
-  "value-bool":"#79c0ff",
-  "value-num": "#f97583",
-  plain:      "#e1e4e8",
+// Syntax colours tuned for the forest-green code panel used across BigBrosAI.
+const COLORS: Record<string, string> = {
+  keyword:    "#BEF264",
+  string:     "#86EFAC",
+  comment:    "#6B8F7E",
+  number:     "#FDBA74",
+  key:        "#7DD3FC",
+  "value-str":"#86EFAC",
+  "value-bool":"#FDBA74",
+  "value-num": "#FDBA74",
+  plain:      "#E8F1EC",
 };
 
-// Color map for light theme
-const LIGHT_COLORS: Record<string, string> = {
-  keyword:    "#d73a49",
-  string:     "#032f62",
-  comment:    "#6a737d",
-  number:     "#005cc5",
-  key:        "#0550ae",
-  "value-str":"#032f62",
-  "value-bool":"#005cc5",
-  "value-num": "#005cc5",
-  plain:      "#24292e",
-};
-
-function renderTokens(lines: Token[][], isDark: boolean): string {
-  const colors = isDark ? DARK_COLORS : LIGHT_COLORS;
+function renderTokens(lines: Token[][]): string {
   return lines.map(lineTokens =>
     lineTokens.map(t => {
-      const color = colors[t.type] ?? colors.plain;
+      const color = COLORS[t.type] ?? COLORS.plain;
       const escaped = escHtml(t.text);
       if (t.type === "plain") return escaped;
       return `<span style="color:${color}">${escaped}</span>`;
@@ -193,27 +178,23 @@ function renderTokens(lines: Token[][], isDark: boolean): string {
 
 export function CodeBlock({ code, lang = "bash", filename, showLineNumbers = true, className }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
-  const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme !== "light";
 
   const handleCopy = async () => {
     try { await navigator.clipboard.writeText(code); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {}
   };
 
   const tokenLines = tokenizeCode(code, lang);
-  const highlighted = renderTokens(tokenLines, isDark);
+  const highlighted = renderTokens(tokenLines);
   const rawLines = code.split("\n");
 
   return (
     <div className={cn(
-      "relative rounded-lg overflow-hidden border",
-      isDark ? "bg-[#0d1117] border-[#21262d]" : "bg-[#f6f8fa] border-gray-200",
+      "relative overflow-hidden rounded-2xl border border-[#173A2D] bg-[#0B2E23] shadow-[0_20px_40px_-24px_rgba(11,46,35,0.55)]",
       className
     )}>
       {/* Header */}
       <div className={cn(
-        "flex items-center justify-between px-4 py-2 border-b",
-        isDark ? "bg-[#161b22] border-[#21262d]" : "bg-[#eaeef2] border-gray-200"
+        "flex items-center justify-between border-b border-white/10 bg-[#0F3A2C] px-4 py-2"
       )}>
         <div className="flex items-center gap-3">
           <div className="flex gap-1.5">
@@ -222,17 +203,15 @@ export function CodeBlock({ code, lang = "bash", filename, showLineNumbers = tru
             <div className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
           </div>
           {filename
-            ? <span className={cn("text-xs font-mono", isDark ? "text-[#8b949e]" : "text-gray-500")}>{filename}</span>
-            : <span className={cn("text-[0.68rem] font-mono uppercase tracking-widest", isDark ? "text-[#6a737d]" : "text-gray-400")}>{lang}</span>
+            ? <span className="font-mono text-xs text-white/60">{filename}</span>
+            : <span className="font-mono text-[0.68rem] uppercase tracking-widest text-[#BEF264]/70">{lang}</span>
           }
         </div>
         <button onClick={handleCopy} className={cn(
           "flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono transition-all duration-200 border",
           copied
-            ? "bg-emerald-500/15 text-emerald-600 border-emerald-500/30"
-            : isDark
-              ? "bg-white/5 text-[#8b949e] border-[#30363d] hover:text-[#e1e4e8]"
-              : "bg-white text-gray-500 border-gray-300 hover:text-gray-800"
+            ? "border-[#BEF264]/40 bg-[#BEF264]/15 text-[#BEF264]"
+            : "border-white/15 bg-white/5 text-white/60 hover:text-white"
         )}>
           {copied ? <><Check size={11} /> Copied</> : <><Copy size={11} /> Copy</>}
         </button>
@@ -240,8 +219,7 @@ export function CodeBlock({ code, lang = "bash", filename, showLineNumbers = tru
 
       {/* Code */}
       <pre className={cn(
-        "overflow-x-auto p-4 text-[0.8rem] leading-relaxed font-mono m-0",
-        isDark ? "text-[#e1e4e8]" : "text-[#24292e]"
+        "m-0 overflow-x-auto p-4 font-mono text-[0.8rem] leading-relaxed text-[#E8F1EC]"
       )}>
         {showLineNumbers ? (
           <table className="w-full border-collapse" style={{ borderSpacing: 0 }}>
@@ -249,8 +227,7 @@ export function CodeBlock({ code, lang = "bash", filename, showLineNumbers = tru
               {rawLines.map((_, i) => (
                 <tr key={i}>
                   <td className={cn(
-                    "select-none text-right pr-4 text-[0.72rem] align-top pt-0.5",
-                    isDark ? "text-[#4a5568]" : "text-gray-400"
+                    "select-none pr-4 pt-0.5 text-right align-top text-[0.72rem] text-white/25"
                   )} style={{ width: "2rem", minWidth: "2rem" }}>
                     {i + 1}
                   </td>

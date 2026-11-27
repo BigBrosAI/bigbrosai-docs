@@ -16,7 +16,7 @@ const CAPABILITIES = [
     icon: <Mail size={18} />,
     title: "Email",
     desc: "Send transactional emails from your verified domain with delivery tracking and attachment support.",
-    color: "#388bfd",
+    color: "#16A34A",
   },
 ];
 
@@ -24,8 +24,8 @@ export default function IntroductionPage() {
   return (
     <div className="doc-content">
       <h1>Introduction</h1>
-      <p className="text-lg text-[#8b949e] leading-relaxed mb-6">
-        Welcome to the <strong className="text-[#c9d1d9]">BigBrosAI Developer Platform</strong> — a
+      <p className="text-lg text-[var(--c-muted)] leading-relaxed mb-6">
+        Welcome to the <strong className="text-[var(--c-fg-soft)]">BigBrosAI Developer Platform</strong> — a
         REST API for sending WhatsApp template messages and transactional emails from your own applications.
       </p>
 
@@ -39,23 +39,23 @@ export default function IntroductionPage() {
         {CAPABILITIES.map((c) => (
           <div
             key={c.title}
-            className="bg-[#161b22] border border-[#21262d] rounded-lg p-4 hover:border-[#30363d] transition-colors"
+            className="bg-[var(--c-subtle)] border border-[var(--c-line)] rounded-lg p-4 hover:border-[var(--c-line-strong)] transition-colors"
           >
             <div className="mb-2" style={{ color: c.color }}>{c.icon}</div>
-            <div className="font-semibold text-[#e1e4e8] text-sm mb-1">{c.title}</div>
-            <div className="text-[#8b949e] text-[0.78rem] leading-relaxed">{c.desc}</div>
+            <div className="font-semibold text-[var(--c-fg)] text-sm mb-1">{c.title}</div>
+            <div className="text-[var(--c-muted)] text-[0.78rem] leading-relaxed">{c.desc}</div>
           </div>
         ))}
       </div>
 
       {/* Channels table */}
       <h2>Supported Channels</h2>
-      <div className="overflow-x-auto border border-[#21262d] rounded-lg mb-8">
+      <div className="overflow-x-auto border border-[var(--c-line)] rounded-lg mb-8">
         <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="border-b border-[#21262d]">
+            <tr className="border-b border-[var(--c-line)]">
               {["Channel", "Status", "Auth"].map(h => (
-                <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold text-[#8b949e] uppercase tracking-wider">{h}</th>
+                <th key={h} className="px-4 py-2.5 text-left text-[0.7rem] font-semibold text-[var(--c-muted)] uppercase tracking-wider">{h}</th>
               ))}
             </tr>
           </thead>
@@ -67,16 +67,16 @@ export default function IntroductionPage() {
               ["RCS",      "Coming soon", "—"],
               ["Instagram","Coming soon", "—"],
             ].map(([ch, status, auth]) => (
-              <tr key={ch} className="border-b border-[#161b22] last:border-0">
-                <td className="px-4 py-2.5 font-medium text-[#e1e4e8] text-sm">{ch}</td>
+              <tr key={ch} className="border-b border-[var(--c-subtle)] last:border-0">
+                <td className="px-4 py-2.5 font-medium text-[var(--c-fg)] text-sm">{ch}</td>
                 <td className="px-4 py-2.5">
                   <span className={`text-xs px-2 py-0.5 rounded-full font-medium border ${
                     status === "Live"
                       ? "bg-green-500/10 text-green-400 border-green-500/30"
-                      : "bg-gray-500/10 text-[#8b949e] border-[#30363d]"
+                      : "bg-gray-500/10 text-[var(--c-muted)] border-[var(--c-line-strong)]"
                   }`}>{status}</span>
                 </td>
-                <td className="px-4 py-2.5 text-[#8b949e] font-mono text-xs">{auth}</td>
+                <td className="px-4 py-2.5 text-[var(--c-muted)] font-mono text-xs">{auth}</td>
               </tr>
             ))}
           </tbody>
@@ -97,8 +97,8 @@ export default function IntroductionPage() {
       </p>
 
       <div className="callout-info">
-        <strong className="text-[#58a6ff]">Stability guarantee:</strong> All{" "}
-        <code className="text-[#79c0ff]">v1</code> endpoints are stable and will not receive
+        <strong className="text-[var(--c-code)]">Stability guarantee:</strong> All{" "}
+        <code className="text-[var(--c-code)]">v1</code> endpoints are stable and will not receive
         breaking changes without a deprecation period of at least 6 months.
       </div>
 
@@ -121,9 +121,9 @@ export default function IntroductionPage() {
           <Link
             key={href}
             href={href}
-            className="flex items-center gap-3 bg-[#161b22] border border-[#21262d] hover:border-[#30363d] rounded-lg px-4 py-3 text-[0.88rem] text-[#c9d1d9] transition-all group"
+            className="flex items-center gap-3 bg-[var(--c-subtle)] border border-[var(--c-line)] hover:border-[var(--c-line-strong)] rounded-lg px-4 py-3 text-[0.88rem] text-[var(--c-fg-soft)] transition-all group"
           >
-            <ArrowRight size={14} className="text-[#58a6ff] group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight size={14} className="text-[var(--c-code)] group-hover:translate-x-0.5 transition-transform" />
             {label}
           </Link>
         ))}

@@ -1,14 +1,19 @@
 import { TopNav } from "@/components/layout/TopNav";
 import { Sidebar } from "@/components/layout/Sidebar";
+import { DocPager } from "@/components/layout/DocPager";
 
 export default function DocsLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen dark:bg-[#0d1117] bg-white dark:text-[#e1e4e8] text-gray-800 transition-colors">
+    <div className="min-h-screen bg-[var(--c-page)] text-ink transition-colors dark:text-[var(--c-fg)]">
       <TopNav />
-      <div className="flex">
+      <div className="relative mx-auto flex max-w-[1440px]">
+        <div aria-hidden className="bg-mesh pointer-events-none absolute inset-x-0 top-0 h-80 opacity-70" />
         <Sidebar />
-        <main className="flex-1 min-w-0 max-w-4xl px-8 py-10 pb-24">
-          {children}
+        <main className="doc-prose relative min-w-0 flex-1 px-5 pb-24 pt-10 sm:px-10 lg:px-14">
+          <div className="mx-auto max-w-[52rem] animate-fade-in">
+            {children}
+            <DocPager />
+          </div>
         </main>
       </div>
     </div>

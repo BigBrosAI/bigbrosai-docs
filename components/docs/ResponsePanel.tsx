@@ -22,7 +22,7 @@ export function ResponsePanel({ successResponse, errorResponse }: Props) {
             "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[0.78rem] font-mono font-semibold border transition-all",
             tab === "success"
               ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
-              : "dark:bg-[#161b22] bg-gray-100 dark:text-[#8b949e] text-gray-500 dark:border-[#30363d] border-gray-200 hover:dark:text-[#c9d1d9] hover:text-gray-700"
+              : "dark:bg-[var(--c-subtle)] bg-gray-100 dark:text-[var(--c-muted)] text-gray-500 dark:border-[var(--c-line-strong)] border-gray-200 hover:dark:text-[var(--c-fg-soft)] hover:text-gray-700"
           )}
         >
           <CheckCircle2 size={12} />
@@ -34,7 +34,7 @@ export function ResponsePanel({ successResponse, errorResponse }: Props) {
             "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[0.78rem] font-mono font-semibold border transition-all",
             tab === "error"
               ? "bg-red-500/10 text-red-500 dark:text-red-400 border-red-500/30"
-              : "dark:bg-[#161b22] bg-gray-100 dark:text-[#8b949e] text-gray-500 dark:border-[#30363d] border-gray-200 hover:dark:text-[#c9d1d9] hover:text-gray-700"
+              : "dark:bg-[var(--c-subtle)] bg-gray-100 dark:text-[var(--c-muted)] text-gray-500 dark:border-[var(--c-line-strong)] border-gray-200 hover:dark:text-[var(--c-fg-soft)] hover:text-gray-700"
           )}
         >
           <XCircle size={12} />

@@ -51,29 +51,29 @@ export default function GettingStartedPage() {
     <div>
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-3">
-          <div className="p-2 rounded-lg bg-[#1f6feb]/10"><Rocket size={20} className="text-[#58a6ff]" /></div>
-          <h1 className="text-2xl font-bold dark:text-[#e1e4e8] text-gray-800">Getting Started</h1>
+          <div className="p-2 rounded-lg bg-[color-mix(in_srgb,var(--c-accent)_10%,transparent)]"><Rocket size={20} className="text-[var(--c-code)]" /></div>
+          <h1 className="text-2xl font-bold dark:text-[var(--c-fg)] text-gray-800">Getting Started</h1>
         </div>
-        <p className="dark:text-[#6a737d] text-gray-500">Be up and running in under 5 minutes</p>
+        <p className="dark:text-[var(--c-faint)] text-gray-500">Be up and running in under 5 minutes</p>
       </div>
 
       <div className="space-y-4 mb-10">
         {STEPS.map(s => (
-          <div key={s.n} className="flex gap-4 items-start p-4 dark:bg-[#161b22] bg-gray-50 border dark:border-[#21262d] border-gray-200 rounded-lg">
-            <div className="shrink-0 w-10 h-10 flex items-center justify-center bg-[#1f6feb]/10 border border-[#1f6feb]/30 rounded-lg font-bold font-mono text-[#58a6ff] text-sm">
+          <div key={s.n} className="flex gap-4 items-start p-4 dark:bg-[var(--c-subtle)] bg-gray-50 border dark:border-[var(--c-line)] border-gray-200 rounded-lg">
+            <div className="shrink-0 w-10 h-10 flex items-center justify-center bg-[color-mix(in_srgb,var(--c-accent)_10%,transparent)] border border-[color-mix(in_srgb,var(--c-accent)_30%,transparent)] rounded-lg font-bold font-mono text-[var(--c-code)] text-sm">
               {s.n}
             </div>
             <div>
-              <h3 className="font-semibold dark:text-[#e1e4e8] text-gray-800 mb-1">{s.title}</h3>
-              <p className="dark:text-[#8b949e] text-gray-600 text-sm leading-relaxed">{s.desc}</p>
+              <h3 className="font-semibold dark:text-[var(--c-fg)] text-gray-800 mb-1">{s.title}</h3>
+              <p className="dark:text-[var(--c-muted)] text-gray-600 text-sm leading-relaxed">{s.desc}</p>
             </div>
           </div>
         ))}
       </div>
 
       <DocSection title="Send a WhatsApp Template Message">
-        <p className="dark:text-[#8b949e] text-gray-600 text-sm mb-4">
-          Use your project API key in the <code className="dark:text-[#79c0ff] text-blue-600">bigbrosai-api-key</code> header.
+        <p className="dark:text-[var(--c-muted)] text-gray-600 text-sm mb-4">
+          Use your project API key in the <code className="dark:text-[var(--c-code)] text-emerald-600">bigbrosai-api-key</code> header.
           The template must be approved by Meta before sending.
         </p>
         <CodeBlock lang="bash" code={WA_EXAMPLE} />
@@ -84,8 +84,8 @@ export default function GettingStartedPage() {
       </DocSection>
 
       <DocSection title="Send a Transactional Email">
-        <p className="dark:text-[#8b949e] text-gray-600 text-sm mb-4">
-          The <code className="dark:text-[#79c0ff] text-blue-600">from</code> domain must be verified in your project before sending.
+        <p className="dark:text-[var(--c-muted)] text-gray-600 text-sm mb-4">
+          The <code className="dark:text-[var(--c-code)] text-emerald-600">from</code> domain must be verified in your project before sending.
         </p>
         <CodeBlock lang="bash" code={EMAIL_EXAMPLE} />
       </DocSection>
@@ -96,9 +96,9 @@ export default function GettingStartedPage() {
 
       <DocCallout type="success" title="You're all set!">
         Your message is queued for delivery. Check the{" "}
-        <Link href="/docs/whatsapp/api-campaign" className="text-[#58a6ff] hover:underline">WhatsApp API Campaign</Link>{" "}
+        <Link href="/docs/whatsapp/api-campaign" className="text-[var(--c-code)] hover:underline">WhatsApp API Campaign</Link>{" "}
         and{" "}
-        <Link href="/docs/email/send" className="text-[#58a6ff] hover:underline">Send Email</Link>{" "}
+        <Link href="/docs/email/send" className="text-[var(--c-code)] hover:underline">Send Email</Link>{" "}
         docs for the full list of supported parameters.
       </DocCallout>
     </div>

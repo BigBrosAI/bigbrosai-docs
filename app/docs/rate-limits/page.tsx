@@ -16,30 +16,30 @@ export default function RateLimitsPage() {
     <div>
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-3">
-          <div className="p-2 rounded-lg bg-[#1f6feb]/10"><Gauge size={20} className="text-[#58a6ff]" /></div>
-          <h1 className="text-2xl font-bold text-[#e1e4e8]">Rate Limits</h1>
+          <div className="p-2 rounded-lg bg-[color-mix(in_srgb,var(--c-accent)_10%,transparent)]"><Gauge size={20} className="text-[var(--c-code)]" /></div>
+          <h1 className="text-2xl font-bold text-[var(--c-fg)]">Rate Limits</h1>
         </div>
-        <p className="text-[#6a737d]">Understand API usage limits and quotas</p>
+        <p className="text-[var(--c-faint)]">Understand API usage limits and quotas</p>
       </div>
-      <p className="text-[#8b949e] leading-relaxed mb-8">
+      <p className="text-[var(--c-muted)] leading-relaxed mb-8">
         Rate limits protect platform stability and ensure fair usage. Limits vary by plan and endpoint type.
-        When you exceed a rate limit, the API returns a <code className="text-[#79c0ff] bg-[#161b22] px-1 rounded text-xs font-mono border border-[#21262d]">429 Too Many Requests</code> response.
+        When you exceed a rate limit, the API returns a <code className="text-[var(--c-code)] bg-[var(--c-subtle)] px-1 rounded text-xs font-mono border border-[var(--c-line)]">429 Too Many Requests</code> response.
       </p>
       <DocSection title="Plan Limits">
-        <div className="overflow-x-auto border border-[#21262d] rounded-lg">
+        <div className="overflow-x-auto border border-[var(--c-line)] rounded-lg">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-[#21262d]">
+              <tr className="border-b border-[var(--c-line)]">
                 {["Plan", "Messages / min", "Campaigns / day", "API Calls / hour"].map(h => (
-                  <th key={h} className="px-3 py-2.5 text-left text-[0.7rem] font-semibold text-[#8b949e] uppercase tracking-wider">{h}</th>
+                  <th key={h} className="px-3 py-2.5 text-left text-[0.7rem] font-semibold text-[var(--c-muted)] uppercase tracking-wider">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {plans.map((row, i) => (
-                <tr key={i} className="border-b border-[#161b22]">
+                <tr key={i} className="border-b border-[var(--c-subtle)]">
                   {row.map((cell, j) => (
-                    <td key={j} className={`px-3 py-2.5 text-sm ${j === 0 ? "font-semibold text-[#e1e4e8]" : "text-[#8b949e]"}`}>{cell}</td>
+                    <td key={j} className={`px-3 py-2.5 text-sm ${j === 0 ? "font-semibold text-[var(--c-fg)]" : "text-[var(--c-muted)]"}`}>{cell}</td>
                   ))}
                 </tr>
               ))}
@@ -48,7 +48,7 @@ export default function RateLimitsPage() {
         </div>
       </DocSection>
       <DocSection title="Rate Limit Headers">
-        <p className="text-[#8b949e] text-sm mb-3 leading-relaxed">Every response includes headers to help you track your current usage:</p>
+        <p className="text-[var(--c-muted)] text-sm mb-3 leading-relaxed">Every response includes headers to help you track your current usage:</p>
         <CodeBlock code={`X-RateLimit-Limit: 300
 X-RateLimit-Remaining: 247
 X-RateLimit-Reset: 1709982600
