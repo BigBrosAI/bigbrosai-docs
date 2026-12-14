@@ -325,7 +325,7 @@ export const platformGuides: PlatformGuide[] = [
       {
         title: "Reply to responses",
         where: ["Live Chat"],
-        body: ["Replies land in Live Chat. Click a row in the report to open that conversation. Replies within 24 hours of the customer's message are free."],
+        body: ["Replies land in Live Chat. Click a row in the report to open that conversation. You can reply without a template within 24 hours of the customer's message. The first 1,000 replies a month are free for each number, then Meta charges per reply."],
       },
     ],
     faqs: [
